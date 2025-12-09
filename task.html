@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <title>Адаптивті мәтін</title>
+
+    <style>
+        /* Үлкен экрандағы мәтін */
+        .large-text {
+            font-size: 32px;
+            color: blue;
+        }
+
+        /* Кіші экрандағы мәтін */
+        .small-text {
+            font-size: 18px;
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+    <p id="adaptiveText">Бұл мәтін экран өлшеміне қарай өзгереді.</p>
+
+    <script>
+        const text = document.getElementById("adaptiveText");
+
+        function updateTextSize() {
+            if (window.innerWidth > 800) {
+                text.classList.add("large-text");
+                text.classList.remove("small-text");
+            } else {
+                text.classList.add("small-text");
+                text.classList.remove("large-text");
+            }
+        }
+
+        // Бет жүктелгенде бірден тексеру
+        updateTextSize();
+
+        // Терезе өлшемі өзгергенде тексеру
+        window.addEventListener("resize", updateTextSize);
+    </script>
+
+</body>
+</html>
